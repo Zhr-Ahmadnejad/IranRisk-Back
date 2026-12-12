@@ -1,0 +1,9 @@
+iranrisk:
+  security:
+    cookie:
+      secure: true
+      same-site: ${COOKIE_SAME_SITE:Lax}
+    cors:
+      allowed-origins: ${PANEL_ALLOWED_ORIGINS:https://panel.riskstrategy.ir}
+      public-origins: ${PUBLIC_ALLOWED_ORIGINS:https://riskstrategy.ir,https://www.riskstrategy.ir}
+    hsts-enabled: true

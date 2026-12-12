@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: iranrisk-backend
+  profiles:
+    default: dev
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/iranrisk}
+    username: ${DATABASE_USERNAME:iranrisk}
+    password: ${DATABASE_PASSWORD:change-me}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    whitelabel:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+iranrisk:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:}
+      issuer: ${JWT_ISSUER:https://api.riskstrategy.ir}
+      audience: ${JWT_AUDIENCE:iranrisk-admin}
+      access-token-ttl: ${JWT_ACCESS_TTL:10m}
+    refresh:
+      ttl: ${REFRESH_TTL:7d}
+    cookie:
+      name: iranrisk_admin_refresh
+      secure: ${COOKIE_SECURE:false}
+      same-site: ${COOKIE_SAME_SITE:Lax}
+      path: /api/admin/v1/auth
+    cors:
+      allowed-origins: ${PANEL_ALLOWED_ORIGINS:http://localhost:5173}
+      public-origins: ${PUBLIC_ALLOWED_ORIGINS:http://localhost:5173}
+    csrf-header: X-IranRisk-CSRF
+    csrf-header-value: "1"
+    hsts-enabled: false
+  admin:
+    initial-username: ${INITIAL_ADMIN_USERNAME:}
+    initial-password: ${INITIAL_ADMIN_PASSWORD:}
+  storage:
+    # Writable only by the application user. Do not publish this directory through Nginx.
+    # Docker creates /app/data/uploads owned by user app. A mounted volume needs the same write access.
+    upload-dir: ${UPLOAD_DIR:./uploads}
+    resume-max-bytes: ${RESUME_MAX_BYTES:15728640}
+    apk-max-bytes: ${APK_MAX_BYTES:262144000}

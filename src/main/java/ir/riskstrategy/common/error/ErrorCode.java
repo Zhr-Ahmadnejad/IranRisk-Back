@@ -1,0 +1,15 @@
+package ir.riskstrategy.common.error;
+
+public enum ErrorCode {
+    VALIDATION_ERROR,
+    MALFORMED_JSON,
+    INVALID_CREDENTIALS,
+    UNAUTHORIZED,
+    FORBIDDEN,
+    CSRF_REJECTED,
+    REFRESH_REJECTED,
+    REFRESH_REUSE,
+    FILE_REJECTED,
+    NOT_FOUND,
+    INTERNAL_ERROR
+}
