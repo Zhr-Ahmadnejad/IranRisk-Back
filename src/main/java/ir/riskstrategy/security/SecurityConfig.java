@@ -86,12 +86,15 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        List<String> publicOrigins = properties.getSecurity().getCors().publicOriginList();
+        List<String> publicOrigins = java.util.stream.Stream.concat(
+        properties.getSecurity().getCors().publicOriginList().stream(),
+        properties.getSecurity().getCors().originList().stream()
+).distinct().toList();
         if (!publicOrigins.isEmpty()) {
             CorsConfiguration publicApi = new CorsConfiguration();
             publicApi.setAllowedOrigins(publicOrigins);
             publicApi.setAllowedMethods(List.of("GET", "OPTIONS"));
-            publicApi.setAllowedHeaders(List.of("Content-Type", "Accept"));
+            publicApi.setAllowedHeaders(List.of("Authorization","Content-Type", "Accept"));
             publicApi.setAllowCredentials(false);
             publicApi.setMaxAge(3600L);
             source.registerCorsConfiguration("/api/public/**", publicApi);

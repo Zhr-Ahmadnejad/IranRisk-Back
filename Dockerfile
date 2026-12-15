@@ -1,11 +1,11 @@
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM public.ecr.aws/docker/library/maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 RUN mvn -B -DskipTests package
 
-FROM eclipse-temurin:21-jre-alpine AS runtime
+FROM public.ecr.aws/docker/library/eclipse-temurin:21-jre-alpine AS runtime
 
 RUN addgroup -g 10001 -S app && adduser -S -u 10001 -G app app \
     && apk add --no-cache wget
